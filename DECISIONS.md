@@ -100,6 +100,5 @@ Scelte fatte dove la specifica lasciava libertà, con il motivo. Una riga per de
   schermate non sono committate, finiscono in `.tmp-preview/`.
 - **Repo pubblicato**: `https://github.com/raizer88/corporate-bingo` su `main`; la CI ha
   girato verde su Node 22 (`npm ci`, test, build).
-- **Deploy live**: `https://corporate-bingo.raizer.top` (Cloudflare). HTTP non redirige
-  ancora a HTTPS: va attivato *Always Use HTTPS* nella zona, altrimenti la PWA non parte
-  da un URL `http://`.
+- **Deploy live**: `https://corporate-bingo.raizer.top` (Cloudflare), con *Always Use
+  HTTPS* attivo: `http://` risponde `301` conservando path e query. HSTS non è attivo.
