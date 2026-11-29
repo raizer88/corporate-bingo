@@ -150,15 +150,21 @@ deploy lo fa Cloudflare Pages dal repository.
    - Environment variable: `NODE_VERSION = 22`
 
 3. **Dominio** — nel progetto Pages → *Custom domains* → *Set up a domain* →
-   `bingo.raizer.top`. Con `raizer.top` su Cloudflare viene creato un CNAME verso
+   `corporate-bingo.raizer.top` (dominio usato per questo deploy; la specifica indicava
+   `bingo.raizer.top`). Con `raizer.top` su Cloudflare viene creato un CNAME verso
    `corporate-bingo.pages.dev`, proxy attivo e certificato gestito. Attendi lo stato
    *Active* e verifica:
 
    ```bash
-   curl -sI https://bingo.raizer.top | head -n 5
+   curl -sI https://corporate-bingo.raizer.top | head -n 5
    ```
 
-   Deve rispondere `HTTP/2 200`.
+   Deve rispondere `200`; il protocollo mostrato dipende dal client (Cloudflare serve
+   anche HTTP/2 e HTTP/3).
+
+   Attiva anche **SSL/TLS → Edge Certificates → Always Use HTTPS**: senza quel redirect
+   la versione `http://` risponde 200 e il service worker (quindi la PWA offline) non
+   parte, perché richiede un contesto sicuro.
 
 4. **Alternativa via CLI**:
 
@@ -167,9 +173,9 @@ deploy lo fa Cloudflare Pages dal repository.
    npx wrangler pages deploy dist --project-name corporate-bingo
    ```
 
-5. **Dopo il deploy** — prova sul telefono: apri `https://bingo.raizer.top`, gioca, copia
-   il codice, apri il link su un secondo dispositivo e confronta le griglie. Se non
-   coincidono, il problema è nell'algoritmo della carta o nel codec, non nel deploy.
+5. **Dopo il deploy** — prova sul telefono: apri `https://corporate-bingo.raizer.top`,
+   gioca, copia il codice, apri il link su un secondo dispositivo e confronta le griglie.
+   Se non coincidono, il problema è nell'algoritmo della carta o nel codec, non nel deploy.
 
 ## Budget
 

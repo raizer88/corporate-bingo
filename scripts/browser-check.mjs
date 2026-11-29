@@ -8,6 +8,9 @@ const CDP = process.env.CDP_URL ?? 'http://127.0.0.1:9222';
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173/';
 const OUT = resolve(process.env.OUT_DIR ?? 'C:/Users/panza/Downloads/bingo/.tmp-preview/bingo-shots');
 const ORIGIN = new URL(BASE).origin;
+const SITE = new URL(BASE);
+const SITE_PATH = SITE.pathname.endsWith('/') ? SITE.pathname : `${SITE.pathname}/`;
+const SITE_LINK = `${SITE.origin}${SITE_PATH}`;
 
 mkdirSync(OUT, { recursive: true });
 
@@ -460,7 +463,7 @@ check(
     resultText.includes(`Carta: ${selectedCode}`) &&
     resultText.includes('Trovate: 4/24 · BINGO ×0') &&
     resultText.split('\n')[4].split(' · ').length === 4 &&
-    resultText.includes(`Rigioca la stessa carta: http://127.0.0.1:4173/#c=${selectedCode}`),
+    resultText.includes(`Rigioca la stessa carta: ${SITE_LINK}#c=${selectedCode}`),
   JSON.stringify(resultText.slice(0, 160)),
 );
 

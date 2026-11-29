@@ -84,6 +84,11 @@ Scelte fatte dove la specifica lasciava libertà, con il motivo. Una riga per de
   avere script inline e poter tenere `script-src 'self'` nella CSP.
 - **CSP in meta** con `default-src 'self'`, `img-src 'self' data:`, `style-src` con
   `unsafe-inline` (necessario per gli stili impostati via DOM), `worker-src 'self'`.
+- **`script-src` include `'unsafe-inline'`**: Cloudflare inietta in ogni HTML lo script
+  inline di JavaScript Detections (attivo con Bot Fight Mode); con la CSP stretta veniva
+  bloccato e la console mostrava un errore a ogni caricamento. Il sito non inserisce mai
+  HTML dinamico (solo `textContent`), quindi il rischio pratico è nullo; l'alternativa era
+  disattivare JavaScript Detections a livello di zona.
 - **Nessun audio** e nessun file audio, come richiesto.
 
 ## Verifica
@@ -94,5 +99,7 @@ Scelte fatte dove la specifica lasciava libertà, con il motivo. Una riga per de
   controlli: flussi, aria, due contesti, offline, reduced motion, dimensioni). Le
   schermate non sono committate, finiscono in `.tmp-preview/`.
 - **Repo pubblicato**: `https://github.com/raizer88/corporate-bingo` su `main`; la CI ha
-  girato verde su Node 22 (`npm ci`, test, build). Cloudflare Pages non è configurato:
-  resta il passo dalla dashboard descritto nel README.
+  girato verde su Node 22 (`npm ci`, test, build).
+- **Deploy live**: `https://corporate-bingo.raizer.top` (Cloudflare). HTTP non redirige
+  ancora a HTTPS: va attivato *Always Use HTTPS* nella zona, altrimenti la PWA non parte
+  da un URL `http://`.
