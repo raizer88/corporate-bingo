@@ -1,0 +1,107 @@
+/* Design token: unici valori ammessi nei componenti. */
+:root {
+  color-scheme: dark;
+
+  /* Colori */
+  --bg: #07080e;
+  --bg-deep: #04050a;
+  --surface: #10131f;
+  --surface-soft: rgba(16, 19, 31, 0.72);
+  --surface-strong: rgba(16, 19, 31, 0.94);
+  --cell-bg: rgba(10, 13, 22, 0.78);
+  --board-veil: rgba(5, 6, 12, 0.38);
+  --fg: #f2f5ff;
+  --fg-muted: rgba(242, 245, 255, 0.66);
+  --fg-faint: rgba(242, 245, 255, 0.42);
+  --neon-lime: #c6ff3d;
+  --neon-cyan: #38e8ff;
+  --neon-magenta: #ff3d9a;
+  --danger: #ff6f7d;
+  --danger-soft: rgba(255, 111, 125, 0.14);
+  --ink: #08090f;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Gradienti e materiali */
+  --grad-accent: linear-gradient(135deg, var(--neon-lime) 0%, #a8ffb4 42%, var(--neon-cyan) 100%);
+  --grad-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 48%, rgba(7, 8, 14, 0.12));
+  --grad-panel: linear-gradient(165deg, rgba(23, 27, 44, 0.97), rgba(9, 11, 20, 0.97));
+  --grad-chrome: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(56, 232, 255, 0.22) 62%,
+    rgba(255, 61, 154, 0.28)
+  );
+  --blur-glass: 14px;
+
+  /* Tipografia */
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+  --text-hero: clamp(1.95rem, 9.6vw, 4.2rem);
+  --text-sub: clamp(1.02rem, 4.4vw, 1.35rem);
+  --text-body: clamp(0.95rem, 3.7vw, 1.06rem);
+  --text-small: clamp(0.8rem, 3.1vw, 0.9rem);
+  --text-cell: clamp(11px, 3.2vw, 15px);
+  --text-code: clamp(0.7rem, 3vw, 0.84rem);
+  --tracking-tight: -0.045em;
+  --tracking-wide: 0.16em;
+
+  /* Spazi (scala 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* Raggi */
+  --radius-cell: 14px;
+  --radius-panel: 22px;
+  --radius-chip: 999px;
+  --radius-btn: 16px;
+  --radius-field: 12px;
+
+  /* Misure */
+  --tap: 44px;
+  --board-max: 520px;
+  --board-gap: 6px;
+  --cell-pad: 3px;
+  --game-max: 560px;
+  --toast-raised-top: 112px;
+
+  /* Ombre */
+  --shadow-panel: 0 24px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-cell: 0 10px 24px -14px rgba(0, 0, 0, 0.9);
+  --shadow-soft: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+
+  /* Movimento */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-pop: 320ms;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Livelli */
+  --z-screen: 1;
+  --z-header: 5;
+  --z-layers: 40;
+  --z-sheet: 60;
+  --z-onboarding: 70;
+  --z-celebration: 75;
+  --z-toast: 90;
+
+  /* Asset opzionali: restano vuoti finché ui/assets.ts non li trova. */
+  --aurora-image: none;
+  --badge-image: none;
+  --cell-texture: none;
+  --noise-image: none;
+  --trophy-image: none;
+}
+
+.has-display-font {
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

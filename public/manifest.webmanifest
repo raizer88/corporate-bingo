@@ -1,0 +1,27 @@
+{
+  "name": "Corporate Bingo",
+  "short_name": "Bingo",
+  "description": "Bingo aziendale per la plenaria: 24 buzzword, cinque di fila e hai fatto bingo.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080E",
+  "theme_color": "#07080E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

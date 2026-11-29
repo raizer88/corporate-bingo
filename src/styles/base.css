@@ -1,0 +1,194 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  background-color: var(--bg);
+  background-image:
+    var(--aurora-image),
+    radial-gradient(120% 90% at 50% -12%, rgba(56, 232, 255, 0.18), transparent 56%),
+    radial-gradient(95% 70% at 88% 102%, rgba(255, 61, 154, 0.16), transparent 62%),
+    radial-gradient(85% 65% at 6% 92%, rgba(198, 255, 61, 0.1), transparent 60%),
+    radial-gradient(140% 100% at 50% 50%, #0b0e18 0%, var(--bg) 55%, var(--bg-deep) 100%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+/* Grana: file noise.png se presente, altrimenti retino CSS leggerissimo. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+html.has-noise body::after {
+  opacity: 0.06;
+  background-image: var(--noise-image);
+  background-size: 256px 256px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+a {
+  color: var(--neon-cyan);
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* I contenitori modali ricevono il focus via script: niente outline sul pannello. */
+.sheet__panel:focus,
+.sheet__panel:focus-visible,
+.celebration:focus,
+.celebration:focus-visible,
+.overlay:focus,
+.overlay:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: rgba(56, 232, 255, 0.3);
+  color: var(--fg);
+}
+
+.noscript {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--fg-muted);
+}
+
+/* Componenti base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: var(--grad-glass);
+  color: var(--fg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base),
+    background-color var(--dur-base);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  border-color: rgba(198, 255, 61, 0.55);
+  background: var(--grad-accent);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 30px -12px rgba(198, 255, 61, 0.75),
+    0 0 22px rgba(198, 255, 61, 0.28);
+}
+
+.btn--ghost {
+  border-color: var(--border-strong);
+  background-color: transparent;
+  background-image: none;
+  color: var(--fg);
+}
+
+.btn--danger {
+  border-color: rgba(255, 111, 125, 0.42);
+  background-color: var(--danger-soft);
+  background-image: none;
+  color: #ffd9dd;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--small {
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border-radius: 12px;
+  font-size: var(--text-small);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--surface-soft);
+  background-image: var(--grad-glass);
+  color: var(--fg);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--neon-lime);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
