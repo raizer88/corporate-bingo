@@ -93,5 +93,6 @@ Scelte fatte dove la specifica lasciava libertà, con il motivo. Una riga per de
 - **`scripts/browser-check.mjs`**: verifica end-to-end via Chrome DevTools Protocol (62
   controlli: flussi, aria, due contesti, offline, reduced motion, dimensioni). Le
   schermate non sono committate, finiscono in `.tmp-preview/`.
-- **Nessun `git init`/push eseguito**: il workspace non è un repository e la consegna
-  lascia le istruzioni GitHub/Cloudflare nel README.
+- **Repo pubblicato**: `https://github.com/raizer88/corporate-bingo` su `main`; la CI ha
+  girato verde su Node 22 (`npm ci`, test, build). Cloudflare Pages non è configurato:
+  resta il passo dalla dashboard descritto nel README.
